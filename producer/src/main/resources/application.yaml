@@ -1,0 +1,33 @@
+spring.application.name: kafka-benchmark
+spring.kafka.bootstrap-servers: localhost:29092,localhost:39092,localhost:49092
+spring.kafka.producer.client-id:
+spring:
+  kafka:
+    consumer:
+      group-id: benchmark-test
+      auto-offset-reset: latest
+      fetch-min-size: 1024
+      fetch-max-wait: 500ms
+      max-poll-records: 500
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.add.type.headers: true
+        spring.json.type.mapping: test:com.example.kafkabenchmark.messages.TestTopicMessage
+        spring.json.trusted.packages: com.example.kafkabenchmark.*
+
+
+    producer:
+      batch-size: 16384
+      buffer-memory: 33554432
+      compression-type: lz4
+      retries: 3
+      acks: 1
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: true
+        linger.ms: 5
+        max.in.flight.requests.per.connection: 5
+        enable.idempotence: true
+        spring.json.type.maaping: |
+          test:com.example.kafkabenchmark.messages.TestTopicMessage
+
